@@ -146,6 +146,8 @@ def update_grade(grade_id: int, payload: GradeUpdate,db: Session = Depends(get_d
     grade=db.get(Grades,grade_id)
     if grade is None:
         raise HTTPException(status_code=404, detail="Grade not found")
+    if "grade" in payload.model_fields_set and payload.grade is None:
+        raise HTTPException(status_code=422, detail="Grade cant be null")
     if payload.grade is not None:
         if payload.grade < 0 or payload.grade > 100:
             raise HTTPException(status_code=422, detail="Invalid grade")
